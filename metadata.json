@@ -1,0 +1,6 @@
+{
+  "name": "Skapollandia Auto Center",
+  "description": "Website profissional, moderno e totalmente responsivo para o Skapollandia Auto Center. Inclui catálogo de serviços (escapamentos, freios, suspensão, alinhamento, balanceamento), simulador de orçamento, depoimentos e botão de WhatsApp integrado para atração de clientes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
