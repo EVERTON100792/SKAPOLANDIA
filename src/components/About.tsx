@@ -40,8 +40,8 @@ export default function About() {
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-slate-900 group">
               {/* Main Background representing their recognizable shop */}
               <img 
-                src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=800&q=80" 
-                alt="Equipe Skapollandia Auto Center trabalhando" 
+                src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80" 
+                alt="Skapollandia Auto Center - Oficina Mecânica em Rolândia" 
                 className="w-full h-[450px] object-cover transition-transform duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />

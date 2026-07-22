@@ -1,7 +1,8 @@
 import React from "react";
-import { ArrowRight, MessageSquare, ShieldCheck, Compass, Settings, Star } from "lucide-react";
+import { ArrowRight, MessageSquare, ShieldCheck, Compass, Settings, Star, Wrench, Car, Gauge, Cog } from "lucide-react";
 import { WHATSAPP_NUMBER } from "../data";
 import { motion } from "motion/react";
+import AuroraBackground from "./AuroraBackground";
 
 export default function Hero() {
   const handleScrollToSimulador = () => {
@@ -22,21 +23,26 @@ export default function Hero() {
 
   return (
     <div className="relative bg-slate-950 text-white overflow-hidden min-h-[90vh] flex items-center">
+      {/* Aurora Background Animation */}
+      <AuroraBackground />
+
+      {/* Floating elements */}
+      <div className="absolute top-20 left-[10%] text-4xl opacity-20 animate-float hidden lg:block pointer-events-none" style={{ animationDelay: "0s" }}><Wrench size={40} /></div>
+      <div className="absolute top-1/3 right-[8%] text-4xl opacity-20 animate-float hidden lg:block pointer-events-none" style={{ animationDelay: "1s" }}><Car size={36} /></div>
+      <div className="absolute bottom-1/4 left-[5%] text-4xl opacity-20 animate-float hidden lg:block pointer-events-none" style={{ animationDelay: "2s" }}><Gauge size={36} /></div>
+      <div className="absolute top-1/2 left-1/2 text-4xl opacity-20 animate-float hidden lg:block pointer-events-none" style={{ animationDelay: "3s" }}><Cog size={32} /></div>
+      <div className="absolute bottom-1/3 right-[12%] text-4xl opacity-20 animate-float hidden lg:block pointer-events-none" style={{ animationDelay: "4s" }}><Wrench size={38} /></div>
+
       {/* Background image with overlay */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-referrer opacity-25 z-0"
+        className="absolute inset-0 bg-cover bg-center opacity-15 z-0"
         style={{
           backgroundImage: `url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80')`,
-          referrerPolicy: "no-referrer"
         } as React.CSSProperties}
       />
       
       {/* Custom decorative grid mirroring the checkered tiles from the storefront photo */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-40 z-0" />
-      
-      {/* Soft color flares */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[300px] h-[300px] bg-orange-600/10 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Main Content Container */}
       <div className="relative max-w-7xl mx-auto px-4 md:px-6 py-20 z-10 w-full">
@@ -53,7 +59,7 @@ export default function Hero() {
 
             {/* Core Message heading */}
             <h1 className="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.1] text-white">
-              O cuidado que seu carro merece, a <span className="text-orange-500">segurança</span> que você precisa.
+              O cuidado que seu carro merece, a <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 bg-[length:200%_auto] animate-gradient">segurança</span> que você precisa.
             </h1>
 
             {/* Subtitle */}

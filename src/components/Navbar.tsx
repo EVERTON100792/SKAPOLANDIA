@@ -69,12 +69,15 @@ export default function Navbar() {
 
       {/* Main sticky navigation */}
       <nav
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full transition-all duration-500 ${
           isScrolled
-            ? "bg-slate-950/95 backdrop-blur-md shadow-lg border-b border-slate-900 py-3"
+            ? "bg-slate-950/80 backdrop-blur-xl shadow-lg border-b border-slate-900 py-3"
             : "bg-slate-950 py-5 border-b border-slate-900/50"
         }`}
       >
+        {isScrolled && (
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-500/5 via-transparent to-blue-500/5 pointer-events-none" />
+        )}
         <div className="max-w-7xl mx-auto px-4 md:px-6 flex justify-between items-center">
           {/* Logo Brand with Checkerboard details reminiscent of storefront tiles */}
           <div

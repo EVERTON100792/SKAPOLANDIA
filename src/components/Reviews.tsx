@@ -3,6 +3,7 @@ import { INITIAL_REVIEWS } from "../data";
 import { Review } from "../types";
 import { Star, MessageSquare, Plus, PenTool, CheckCircle, User } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import AnimatedTestimonials from "./AnimatedTestimonials";
 
 export default function Reviews() {
   const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);
@@ -161,54 +162,8 @@ export default function Reviews() {
           )}
         </AnimatePresence>
 
-        {/* Reviews Grid List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {reviews.map((review, idx) => (
-            <div
-              key={review.id}
-              className="bg-white border border-slate-200/80 p-6 md:p-8 rounded-[2rem] shadow-sm flex flex-col justify-between relative"
-            >
-              <div className="absolute top-6 right-8 text-slate-100 font-black text-6xl select-none leading-none pointer-events-none">
-                ”
-              </div>
-
-              <div>
-                {/* Rating stars */}
-                <div className="flex text-amber-500 gap-0.5 mb-4">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                  {[...Array(5 - review.rating)].map((_, i) => (
-                    <Star key={i} size={15} className="text-slate-200" />
-                  ))}
-                </div>
-
-                {/* Review Text */}
-                <p className="text-slate-700 text-xs md:text-sm leading-relaxed mb-6 italic">
-                  "{review.text}"
-                </p>
-              </div>
-
-              {/* Author Footer info */}
-              <div className="flex items-center gap-3 border-t border-slate-100 pt-4 mt-auto">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold border border-slate-200">
-                  <User size={16} />
-                </div>
-                <div>
-                  <h4 className="font-display font-bold text-xs md:text-sm text-slate-900 leading-none">
-                    {review.author}
-                  </h4>
-                  <p className="text-[11px] text-slate-500 mt-1 leading-none">
-                    Veículo: <span className="font-semibold text-slate-700">{review.carModel}</span>
-                  </p>
-                </div>
-                <span className="ml-auto text-[10px] text-slate-400 font-mono">
-                  {review.date}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Animated Testimonials Carousel */}
+        <AnimatedTestimonials testimonials={reviews} />
 
       </div>
     </section>
