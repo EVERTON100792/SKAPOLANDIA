@@ -19,14 +19,11 @@ export default function Navbar() {
     setIsOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80; // height of navbar
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+      const offset = 80;
+      const top = element.getBoundingClientRect().top + window.scrollY - offset;
 
       window.scrollTo({
-        top: offsetPosition,
+        top,
         behavior: "smooth"
       });
     }
