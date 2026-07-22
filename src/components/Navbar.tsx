@@ -17,16 +17,18 @@ export default function Navbar() {
 
   const scrollToSection = (id: string) => {
     setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const top = element.getBoundingClientRect().top + window.scrollY - offset;
 
-      window.scrollTo({
-        top,
-        behavior: "smooth"
-      });
-    }
+    if (!id) return;
+
+    setTimeout(() => {
+      const element = document.getElementById(id);
+      if (!element) return;
+
+      const navHeight = document.querySelector("nav")?.offsetHeight || 80;
+      const top = element.getBoundingClientRect().top + window.scrollY - navHeight;
+
+      window.scrollTo({ top, behavior: "smooth" });
+    }, 300);
   };
 
   const navLinks = [
@@ -153,11 +155,11 @@ export default function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="lg:hidden bg-slate-950 border-t border-slate-900 mt-3"
+              className="lg:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-xl border-b border-slate-900 shadow-2xl"
             >
               <div className="px-4 py-6 space-y-4 flex flex-col">
                 {navLinks.map((link) => (
